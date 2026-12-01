@@ -46,7 +46,7 @@ const groups = [
         label: "Suppliers & partners",
         icon: BriefcaseBusiness,
       },
-      { href: "/events", label: "Sports events", icon: CalendarDays },
+      { href: "/events", label: "Events", icon: CalendarDays },
     ],
   },
   {

@@ -4,6 +4,7 @@ import type {
   Organization,
   SalesActivity,
   Supplier,
+  CrmEvent,
 } from "@/types/crm";
 
 // Fictional, read-only fixtures. No customer data or live database connection.
@@ -135,6 +136,7 @@ export const opportunities: Opportunity[] = [
 export const bookings: Booking[] = [
   {
     id: "GT-1001",
+    eventId: "event-miami-race",
     organizationId: "org-1",
     opportunityId: "opp-1",
     event: "Miami race weekend",
@@ -149,6 +151,7 @@ export const bookings: Booking[] = [
   },
   {
     id: "GT-1002",
+    eventId: "event-new-york-basketball",
     organizationId: "org-2",
     opportunityId: "opp-2",
     event: "New York basketball experience",
@@ -163,6 +166,7 @@ export const bookings: Booking[] = [
   },
   {
     id: "GT-1003",
+    eventId: "event-london-football",
     organizationId: "org-4",
     opportunityId: "opp-4",
     event: "London football weekend",
@@ -177,6 +181,7 @@ export const bookings: Booking[] = [
   },
   {
     id: "GT-1004",
+    eventId: "event-paris-retreat",
     organizationId: "org-3",
     event: "Corporate tennis retreat",
     destination: "Paris, France",
@@ -303,27 +308,60 @@ export const suppliers: Supplier[] = [
     language: "English",
   },
 ];
-export const events = [
+export const events: CrmEvent[] = [
   {
+    id: "event-miami-race",
     name: "Miami race weekend",
+    category: "Sports",
+    description:
+      "A group race-weekend experience in Miami with linked agency reservations and travel arrangements.",
     sport: "Motorsport",
     date: "2027-05-07",
     venue: "Miami circuit",
     destination: "Miami, USA",
   },
   {
+    id: "event-new-york-basketball",
     name: "New York basketball experience",
+    category: "Sports",
+    description:
+      "A basketball hospitality experience in New York. Review the linked proposals and confirmed groups before coordinating travel.",
     sport: "Basketball",
     date: "2027-01-22",
     venue: "New York arena",
     destination: "New York, USA",
   },
   {
+    id: "event-london-football",
     name: "London football weekend",
+    category: "Sports",
+    description:
+      "A London matchday experience with client groups, event tickets, and associated travel requests.",
     sport: "Football",
     date: "2027-02-13",
     venue: "London stadium",
     destination: "London, UK",
+  },
+  {
+    id: "event-paris-retreat",
+    name: "Corporate tennis retreat",
+    category: "Corporate / incentive",
+    sport: "Tennis",
+    date: "2027-06-01",
+    venue: "",
+    destination: "Paris, France",
+    description:
+      "A corporate retreat combining team travel and tennis experiences. The venue and arrangements are still to be confirmed.",
+  },
+  {
+    id: "event-austin-music",
+    name: "Summer music showcase",
+    category: "Concert",
+    date: "2027-07-17",
+    venue: "",
+    destination: "Austin, USA",
+    description:
+      "A live-music experience for individual and group travel requests.",
   },
 ];
 export function organizationName(id: string) {

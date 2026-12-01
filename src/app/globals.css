@@ -1051,6 +1051,13 @@ progress::-moz-progress-bar {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.event-attendance-summary .stat-label {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.event-attendance-summary .stat-card > p {
+  font-size: 0.8125rem;
+}
 @media (max-width: 1100px) {
   .record-sections {
     grid-template-columns: 1fr;

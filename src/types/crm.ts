@@ -82,6 +82,7 @@ export interface Booking {
   organizationId: string;
   opportunityId?: string;
   event: string;
+  eventId?: string;
   destination: string;
   travelers: number;
   owner: string;
@@ -96,6 +97,19 @@ export interface Booking {
   revenueCents: number;
   supplierCostsCents: number[];
   reservationLog?: ReservationLogDetails;
+}
+
+export interface CrmEvent {
+  id: string;
+  name: string;
+  category: string;
+  date: string;
+  endDate?: string;
+  venue: string;
+  destination: string;
+  description?: string;
+  notes?: string;
+  sport?: string;
 }
 
 export interface SalesActivity {

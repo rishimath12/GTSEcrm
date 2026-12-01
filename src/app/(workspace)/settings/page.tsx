@@ -25,6 +25,7 @@ export default function SettingsPage() {
               "Searchable sample-data directories",
               "60 / 30 / 5 KPI calculation helpers",
               "Supabase browser and server client factories",
+              "Local Supabase schema and fictional development records",
               "Unit tests, browser checks, and CI configuration",
             ].map((item) => (
               <li key={item}>
@@ -43,7 +44,7 @@ export default function SettingsPage() {
           </div>
           <ul className="checklist pending">
             {[
-              "Create Supabase project and versioned schema",
+              "Connect a shared hosted Supabase project",
               "Implement sign-in and session refresh",
               "Enforce Sales, Reservations, and Admin access with RLS",
               "Add forms and validated server mutations",

@@ -20,6 +20,8 @@ export function DataTable({
   fullColumns,
   fullDescriptions,
   initialFullView = false,
+  emptyMessage = "No records to display.",
+  recordTable = false,
 }: {
   title: string;
   columns: string[];
@@ -27,6 +29,8 @@ export function DataTable({
   fullColumns?: string[];
   fullDescriptions?: (string | undefined)[];
   initialFullView?: boolean;
+  emptyMessage?: string;
+  recordTable?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [fullView, setFullView] = useState(initialFullView);
@@ -40,7 +44,7 @@ export function DataTable({
   );
   return (
     <section
-      className={`card table-card${hasRecordViews ? " record-table" : ""}`}
+      className={`card table-card${hasRecordViews || recordTable ? " record-table" : ""}`}
       aria-label={title}
     >
       <div className="table-toolbar">
@@ -130,7 +134,9 @@ export function DataTable({
         </table>
         {filtered.length === 0 && (
           <div className="empty-state">
-            No records match “{query}”. Try another search.
+            {query.trim()
+              ? `No records match “${query}”. Try another search.`
+              : emptyMessage}
           </div>
         )}
       </div>

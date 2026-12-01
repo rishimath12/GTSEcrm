@@ -12,7 +12,7 @@ import {
   displayDate,
   displayMoney,
 } from "@/features/records/reservation-records";
-import { bookings } from "@/lib/mock-data";
+import { bookings, events } from "@/lib/mock-data";
 import { bookingCategory } from "@/features/bookings/calculations";
 
 export const metadata = { title: "Inquiry details" };
@@ -29,6 +29,7 @@ export default async function InquiryDetailsPage({
   const booking = bookings.find((item) => item.id === id);
   if (!booking) notFound();
   const values = reservationValues(booking);
+  const linkedEvent = events.find((event) => event.id === booking.eventId);
   return (
     <>
       <Link className="record-back-link" href="/bookings">
@@ -50,6 +51,11 @@ export default async function InquiryDetailsPage({
         </Link>
         <span>{booking.travelers} passengers</span>
         <span>{booking.destination}</span>
+        {linkedEvent && (
+          <Link href={`/events/${linkedEvent.id}`}>
+            Event: {linkedEvent.name}
+          </Link>
+        )}
       </div>
       <RecordSections sections={reservationSections} values={values} />
       <ExistingRecordDetails

@@ -19,3 +19,22 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Start local database and apply migrations/seed
+        run: npm run db:start > "$RUNNER_TEMP/supabase-start.log" 2>&1
+      - run: npm run db:test
+      - name: Check generated database types
+        run: |
+          npm run db:types
+          git diff --exit-code -- src/types/database.ts
+      - name: Stop local database
+        if: always()
+        run: npm run db:stop

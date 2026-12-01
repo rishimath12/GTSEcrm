@@ -13,7 +13,7 @@ export function StatCard({
   icon: LucideIcon;
 }) {
   return (
-    <Card className="stat-card">
+    <Card className="stat-card" aria-label={title}>
       <div className="stat-label">
         {title}
         <span className="stat-icon">
