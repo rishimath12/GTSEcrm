@@ -28,7 +28,7 @@ export default function ReservationsPage() {
         action={
           <Button asChild variant="outline">
             <Link href="/bookings">
-              View booking log <ArrowUpRight size={15} />
+              View reservations log <ArrowUpRight size={15} />
             </Link>
           </Button>
         }
@@ -65,6 +65,7 @@ export default function ReservationsPage() {
         ]}
         rows={pending.map((booking) => ({
           id: booking.id,
+          href: `/bookings/${booking.id}`,
           cells: [
             booking.id,
             organizationName(booking.organizationId),

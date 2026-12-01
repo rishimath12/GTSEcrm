@@ -1,47 +1,39 @@
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable } from "@/components/shared/data-table";
-import { bookingCategory } from "@/features/bookings/calculations";
-import { bookings, organizationName } from "@/lib/mock-data";
-export const metadata = { title: "Booking log" };
-export default function BookingsPage() {
+import { reservationFields } from "@/features/records/fields";
+import {
+  reservationCompactColumns,
+  reservationRows,
+} from "@/features/records/reservation-records";
+
+export const metadata = { title: "Reservations log" };
+
+export default async function BookingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
+  const full = (await searchParams).view === "full";
   return (
     <>
       <PageHeader
         eyebrow="RESERVATIONS WORKSPACE"
-        title="Booking log"
-        description="One connected record for the client, experience, and responsible teammate."
+        title="Reservations log"
+        description="One record per inquiry. Select an inquiry number to see the complete reservation."
       />
       <DataTable
-        title="All bookings"
-        columns={[
-          "Booking ID",
-          "Organization",
-          "Experience",
-          "Destination",
-          "Travelers",
-          "Category",
-          "Status",
-          "Owner",
-          "Last updated",
-        ]}
-        rows={bookings.map((booking) => ({
-          id: booking.id,
-          cells: [
-            booking.id,
-            organizationName(booking.organizationId),
-            booking.event,
-            booking.destination,
-            String(booking.travelers),
-            bookingCategory(booking.travelers),
-            booking.status,
-            booking.owner,
-            booking.updatedAt,
-          ],
-        }))}
+        key={String(full)}
+        title="All inquiries"
+        columns={reservationCompactColumns}
+        fullColumns={reservationFields.map((field) => field.label)}
+        fullDescriptions={reservationFields.map((field) => field.description)}
+        rows={reservationRows}
+        initialFullView={full}
       />
       <p className="page-note">
-        Leisure: 9 or fewer travelers. M.I.C.E: 10 or more. Dates and event
-        names are illustrative.
+        The full table preserves all 23 client columns. Financial figures are
+        displayed as supplied; UTILIDAD and NET % are not calculated. Missing
+        values remain blank.
       </p>
     </>
   );

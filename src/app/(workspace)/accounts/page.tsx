@@ -1,44 +1,39 @@
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable } from "@/components/shared/data-table";
-import { organizations } from "@/lib/mock-data";
-export const metadata = { title: "Accounts & contacts" };
-export default function AccountsPage() {
+import { directoryFields } from "@/features/records/fields";
+import {
+  clientRecords,
+  directoryCompactColumns,
+  directoryRows,
+} from "@/features/records/directory-records";
+
+export const metadata = { title: "Sales client list" };
+
+export default async function AccountsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
+  const full = (await searchParams).view === "full";
   return (
     <>
       <PageHeader
-        eyebrow="SHARED DIRECTORY"
-        title="Accounts & contacts"
-        description="The organizations, agencies, and people behind every experience."
+        eyebrow="SALES WORKSPACE"
+        title="Sales client list"
+        description="Keep the list simple. Open a company for its contacts, notes, and complete details."
       />
       <DataTable
+        key={String(full)}
         title="Organization directory"
-        columns={[
-          "Organization",
-          "Type",
-          "Primary contact",
-          "Email",
-          "Region",
-          "Focus",
-          "Source",
-          "Sales owner",
-        ]}
-        rows={organizations.map((org) => ({
-          id: org.id,
-          cells: [
-            org.name,
-            org.type,
-            org.contact,
-            org.email,
-            org.region,
-            org.focus,
-            org.source,
-            org.owner,
-          ],
-        }))}
+        columns={directoryCompactColumns}
+        fullColumns={directoryFields.map((field) => field.label)}
+        rows={directoryRows(clientRecords)}
+        initialFullView={full}
       />
       <p className="page-note">
-        Starter preview: primary contacts are shown alongside their
-        organizations. Separate contact records and editing are planned.
+        All 11 client columns are available in the full table and company
+        details. Missing fields are blank; this preview still uses fictional
+        sample records.
       </p>
     </>
   );

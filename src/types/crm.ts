@@ -8,6 +8,41 @@ export type OpportunityStage =
   | "Qualified / Opportunity"
   | "Sent to Reservations";
 
+export interface DirectoryContactDetails {
+  firstName: string;
+  lastName: string;
+  jobTitle?: string;
+  whatsapp?: string;
+  stateCity?: string;
+  country?: string;
+  language?: string;
+  salesNotes?: string;
+  companyDescription?: string;
+}
+
+// Client-supplied reservation fields. Financial results are supplied values,
+// not formulas; business classifications are not inferred from headcount.
+export interface ReservationLogDetails {
+  inquiryDate?: string;
+  advisor?: string;
+  bookingDate?: string;
+  invoiceNumber?: string;
+  agencyCountry?: string;
+  agencyCity?: string;
+  agentName?: string;
+  agentEmail?: string;
+  businessType?: string;
+  fitOrGroup?: string;
+  serviceDescription?: string;
+  serviceTypeOrName?: string;
+  eventCity?: string;
+  supplierName?: string;
+  supplierCostToGtse?: string;
+  totalCostToClient?: string;
+  utilidad?: string;
+  gtseNetPercentage?: string;
+}
+
 export interface Organization {
   id: string;
   name: string;
@@ -18,6 +53,18 @@ export interface Organization {
   focus: AccountFocus;
   source: string;
   owner: string;
+  contactDetails?: DirectoryContactDetails;
+}
+
+export interface Supplier {
+  id: string;
+  name: string;
+  category: string;
+  location: string;
+  contact: string;
+  language: string;
+  email?: string;
+  contactDetails?: DirectoryContactDetails;
 }
 
 export interface Opportunity {
@@ -30,6 +77,7 @@ export interface Opportunity {
 }
 
 export interface Booking {
+  // This is the unique inquiry reference. One fixture/row represents one inquiry.
   id: string;
   organizationId: string;
   opportunityId?: string;
@@ -47,6 +95,7 @@ export interface Booking {
   updatedAt: string;
   revenueCents: number;
   supplierCostsCents: number[];
+  reservationLog?: ReservationLogDetails;
 }
 
 export interface SalesActivity {

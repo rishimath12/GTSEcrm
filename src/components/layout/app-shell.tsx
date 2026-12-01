@@ -31,7 +31,7 @@ const groups = [
     label: "SALES",
     links: [
       { href: "/sales", label: "Sales dashboard", icon: Gauge },
-      { href: "/accounts", label: "Accounts & contacts", icon: Building2 },
+      { href: "/accounts", label: "Sales client list", icon: Building2 },
       { href: "/pipeline", label: "Opportunity pipeline", icon: GitBranch },
       { href: "/activities", label: "Outreach & meetings", icon: Handshake },
     ],
@@ -40,8 +40,12 @@ const groups = [
     label: "RESERVATIONS",
     links: [
       { href: "/reservations", label: "Operations dashboard", icon: Compass },
-      { href: "/bookings", label: "Booking log", icon: ClipboardList },
-      { href: "/suppliers", label: "Suppliers", icon: BriefcaseBusiness },
+      { href: "/bookings", label: "Reservations log", icon: ClipboardList },
+      {
+        href: "/suppliers",
+        label: "Suppliers & partners",
+        icon: BriefcaseBusiness,
+      },
       { href: "/events", label: "Sports events", icon: CalendarDays },
     ],
   },
@@ -80,12 +84,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={href}
                   href={href}
-                  className={cn("nav-link", pathname === href && "active")}
-                  aria-current={pathname === href ? "page" : undefined}
+                  className={cn(
+                    "nav-link",
+                    (pathname === href || pathname.startsWith(`${href}/`)) &&
+                      "active",
+                  )}
+                  aria-current={
+                    pathname === href || pathname.startsWith(`${href}/`)
+                      ? "page"
+                      : undefined
+                  }
                 >
                   <Icon size={17} />
                   <span>{label}</span>
-                  {pathname === href && <span className="nav-active-dot" />}
+                  {(pathname === href || pathname.startsWith(`${href}/`)) && (
+                    <span className="nav-active-dot" />
+                  )}
                 </Link>
               ))}
             </div>

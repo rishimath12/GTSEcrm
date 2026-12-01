@@ -42,7 +42,7 @@ export function Overview() {
         action={
           <Button asChild variant="outline">
             <Link href="/bookings">
-              Open booking log <ArrowUpRight size={15} />
+              Reservations log <ArrowUpRight size={15} />
             </Link>
           </Button>
         }
@@ -162,13 +162,13 @@ export function Overview() {
       <div className="section-heading">
         <h2>Pick up where the team left off</h2>
         <Link href="/bookings">
-          All bookings <ArrowRight size={14} />
+          All inquiries <ArrowRight size={14} />
         </Link>
       </div>
       <div className="booking-preview-grid">
         {bookings.slice(0, 3).map((booking) => (
           <Link
-            href="/bookings"
+            href={`/bookings/${booking.id}`}
             className="card booking-preview"
             key={booking.id}
           >

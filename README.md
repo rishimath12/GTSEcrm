@@ -15,21 +15,25 @@ Open http://localhost:3000. No environment variables or database are needed for 
 
 ## Starter pages
 
-| URL             | Purpose                                                           |
-| --------------- | ----------------------------------------------------------------- |
-| `/dashboard`    | Combined overview, booking totals, revenue chart, recent activity |
-| `/sales`        | Individual weekly 60 / 30 / 5 sales goals                         |
-| `/accounts`     | Searchable organization and primary-contact directory             |
-| `/pipeline`     | Opportunity stages                                                |
-| `/activities`   | Searchable outreach and meeting log                               |
-| `/reservations` | Operations overview and assigned requests                         |
-| `/bookings`     | Searchable booking log and traveler classifications               |
-| `/suppliers`    | Supplier directory                                                |
-| `/events`       | Sports event directory                                            |
-| `/reports`      | Confirmed-booking revenue, supplier cost, profit, and margin      |
-| `/settings`     | Setup status and remaining implementation work                    |
-| `/login`        | Welcome/demo entry page; real authentication is not implemented   |
-| `/api/health`   | App health response                                               |
+| URL             | Purpose                                                            |
+| --------------- | ------------------------------------------------------------------ |
+| `/dashboard`    | Combined overview, booking totals, revenue chart, recent activity  |
+| `/sales`        | Individual weekly 60 / 30 / 5 sales goals                          |
+| `/accounts`     | Sales client list, 11-column full table, and clickable details     |
+| `/pipeline`     | Opportunity stages                                                 |
+| `/activities`   | Searchable outreach and meeting log                                |
+| `/reservations` | Operations overview and assigned requests                          |
+| `/bookings`     | Unique inquiries, 23-column full table, and reservation details    |
+| `/suppliers`    | Supplier/partner list, 11-column full table, and clickable details |
+| `/events`       | Sports event directory                                             |
+| `/reports`      | Confirmed-booking revenue, supplier cost, profit, and margin       |
+| `/settings`     | Setup status and remaining implementation work                     |
+| `/login`        | Welcome/demo entry page; real authentication is not implemented    |
+| `/api/health`   | App health response                                                |
+
+The client, supplier, and inquiry lists open individual records when you select a company or inquiry number. A **Full table view** button shows every original spreadsheet column; **Compact list view** switches back without clearing search. Detail pages also link to the full table. Unprovided fields remain blank. Existing sample fields such as source, account focus, assigned owner, and separate supplier costs remain available in record details.
+
+There is one row per unique inquiry reference. The reservations log displays supplied financial values without calculating supplier totals, UTILIDAD, or NET %. Its business-type and FIT/group fields remain independent of the existing traveler classification. Only the column structure was provided by the client; no client spreadsheet rows have been imported. The existing demo overview/reports retain their earlier sample calculations.
 
 ## Folder structure
 
@@ -47,6 +51,7 @@ src/
     accounts/           # Zod validation
     bookings/           # Classification and financial calculations
     dashboard/          # Overview and revenue chart
+    records/            # Client column definitions and list/detail mappings
     sales/              # Weekly KPI calculations
   lib/
     supabase/           # Browser/server factories and env validation
@@ -71,7 +76,7 @@ npx playwright install chromium
 npm run test:e2e        # Desktop/mobile Chromium smoke checks
 ```
 
-CI installs from the committed lockfile, checks types, runs unit tests, builds the application, and runs browser smoke checks. Local browser tests start their own server on port 3100.
+CI installs from the committed lockfile, checks types, runs unit tests, builds the application, and runs browser smoke checks against the production build. Local browser tests start their own development server on port 3100.
 
 Tailwind CSS v4 uses `src/app/globals.css` and `postcss.config.mjs`; a separate `tailwind.config.ts` is not needed. `components.json` configures shadcn aliases. Add more components with `npx shadcn@latest add <component>` when needed.
 
@@ -84,6 +89,8 @@ The Supabase client factories are prepared but are not called by demo pages. Add
 3. Implement sign-in, sign-out, session refresh, and protected routes. The server client factory alone is not a complete authentication implementation.
 4. Enforce permissions through authenticated server operations and PostgreSQL row-level security (RLS). Keep confidential supplier costs and margins in separately protected records. Sales must not retrieve them through queries, joins, reports, or exports. Do not trust client-provided or user-editable roles.
 5. Generate database types into `src/types/database.ts` and replace fixtures with authorized data-access functions. Test Sales, Reservations, and Admin access using actual database identities before introducing customer data.
+
+Enforce a unique inquiry number in the future database. Store supplied inquiry amounts and percentages without introducing calculation rules. Match all 11 directory and 23 reservations columns defined in `src/features/records/fields.ts`, retain inquiry-specific agency/contact snapshots, and preserve original source values during any future import.
 
 This is a read-only demo, with no persistence, real login, or role enforcement. All workspaces expose fictional sample data. The full CRM workflows, database schema/RLS, separate contact records, form mutations, reminders, vouchers, and exports remain to be built. No paid service or deployment was created.
 

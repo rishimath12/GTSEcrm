@@ -8,7 +8,7 @@ test("opens the overview and filters the shared directory", async ({
     page.getByRole("heading", { name: "Workspace overview" }),
   ).toBeVisible();
   await page
-    .getByRole("link", { name: "Accounts & contacts", exact: true })
+    .getByRole("link", { name: "Sales client list", exact: true })
     .click();
   await page
     .getByRole("searchbox", { name: "Search organization directory" })
@@ -34,7 +34,9 @@ test("connects the sales and reservations starter pages", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Opportunity pipeline", exact: true }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Booking log", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Reservations log", exact: true })
+    .click();
   await expect(
     page.getByRole("cell", { name: "GT-1001", exact: true }),
   ).toBeVisible();

@@ -3,6 +3,7 @@ import type {
   Opportunity,
   Organization,
   SalesActivity,
+  Supplier,
 } from "@/types/crm";
 
 // Fictional, read-only fixtures. No customer data or live database connection.
@@ -15,6 +16,11 @@ export const organizations: Organization[] = [
   {
     id: "org-1",
     name: "Atlas Travel Collective",
+    contactDetails: {
+      firstName: "Sofia",
+      lastName: "Rivera",
+      country: "Mexico",
+    },
     type: "Agency",
     contact: "Sofia Rivera",
     email: "sofia@example.com",
@@ -26,6 +32,11 @@ export const organizations: Organization[] = [
   {
     id: "org-2",
     name: "Northstar Experiences",
+    contactDetails: {
+      firstName: "James",
+      lastName: "Chen",
+      country: "United States",
+    },
     type: "Agency",
     contact: "James Chen",
     email: "james@example.com",
@@ -37,6 +48,11 @@ export const organizations: Organization[] = [
   {
     id: "org-3",
     name: "Meridian Group",
+    contactDetails: {
+      firstName: "Camila",
+      lastName: "Santos",
+      country: "Brazil",
+    },
     type: "Company",
     contact: "Camila Santos",
     email: "camila@example.com",
@@ -48,6 +64,11 @@ export const organizations: Organization[] = [
   {
     id: "org-4",
     name: "Beyond the Game",
+    contactDetails: {
+      firstName: "Oliver",
+      lastName: "Martin",
+      country: "United Kingdom",
+    },
     type: "Agency",
     contact: "Oliver Martin",
     email: "oliver@example.com",
@@ -59,6 +80,7 @@ export const organizations: Organization[] = [
   {
     id: "org-5",
     name: "Vista Sports Travel",
+    contactDetails: { firstName: "Elena", lastName: "Costa", country: "Spain" },
     type: "Agency",
     contact: "Elena Costa",
     email: "elena@example.com",
@@ -234,23 +256,47 @@ export const activities: SalesActivity[] = [
     summary: "Introduced corporate hospitality options.",
   },
 ];
-export const suppliers = [
+export const suppliers: Supplier[] = [
   {
+    id: "supplier-1",
     name: "Harbor Hospitality",
+    contactDetails: {
+      firstName: "Isabel",
+      lastName: "Brooks",
+      stateCity: "Miami",
+      country: "USA",
+      language: "English / Spanish",
+    },
     category: "Hotel",
     location: "Miami, USA",
     contact: "Isabel Brooks",
     language: "English / Spanish",
   },
   {
+    id: "supplier-2",
     name: "Cityline Transfers",
+    contactDetails: {
+      firstName: "Daniel",
+      lastName: "Reed",
+      stateCity: "New York",
+      country: "USA",
+      language: "English",
+    },
     category: "Transportation",
     location: "New York, USA",
     contact: "Daniel Reed",
     language: "English",
   },
   {
+    id: "supplier-3",
     name: "Premier Matchday",
+    contactDetails: {
+      firstName: "Amelia",
+      lastName: "Clarke",
+      stateCity: "London",
+      country: "UK",
+      language: "English",
+    },
     category: "Event tickets",
     location: "London, UK",
     contact: "Amelia Clarke",
